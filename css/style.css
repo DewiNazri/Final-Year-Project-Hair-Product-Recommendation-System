@@ -1,4 +1,6 @@
-
+body {
+    overflow-x: hidden;
+}
 /*** Spinner Start ***/
 /*** Spinner ***/
 #spinner {
@@ -253,6 +255,14 @@
     color: var(--bs-white);
 }
 
+.header-carousel.owl-carousel {
+    padding-top: 0 !important;
+}
+
+.carousel {
+    margin-top: 10px !important;
+}
+
 .carousel .carousel-header-banner {
     position: relative;
 }
@@ -280,17 +290,61 @@
     background: rgba(0, 0, 0, 0.3);
     z-index: 1;
 }
+
+@media (max-width: 576px) {
+    .header-carousel.owl-carousel .owl-nav .owl-prev {
+        right: 70px;
+        top: auto;
+        bottom: 10px;
+    }
+    .header-carousel.owl-carousel .owl-nav .owl-next {
+        right: 15px;
+        top: auto;
+        bottom: 10px;
+    }
+}
 /*** Carousel Header End ***/
 
 
 /*** Page Header start ***/
 .page-header {
     position: relative;
-    padding: 100px 0;
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../img/carousel-1.jpg);
+    padding: 40px 15px; 
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(../img/header-products.jpg);
     background-position: center top;
     background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-size: cover;
+    background-attachment: scroll;
+}
+
+.page-header.header-profile {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(../img/header-profile.jpg);
+}
+
+.page-header.header-diagnostic {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(../img/header-diagnostictest.jpg);
+}
+
+.page-header.header-home {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(../img/header-home.jpg);
+    margin-bottom: 0 !important;
+}
+
+.page-header-title {
+    font-size: 1.5rem; /* Readable on phones */
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+    .page-header {
+        padding: 100px 0;
+        background-attachment: fixed;
+    }
+
+    .page-header-title {
+        font-size: 2.5rem;
+    }
 }
 /*** Page Header end ***/
 
@@ -1102,7 +1156,25 @@
 .answer-img{
   
   object-fit: contain;
-  margin-left: auto;   /* push image to the far right */
+  margin-left: auto;   
+}
+
+@media (max-width: 576px) {
+  .answer-card {
+    flex-wrap: wrap; /* Lets the image drop cleanly below */
+  }
+
+  .answer-card .answer-text {
+    flex: 1; /* Keeps dot and text side-by-side across the top */
+  }
+
+  .answer-img {
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+    margin: 8px auto 0 auto; /* Centers the image beneath the title and subtitle */
+    order: 3; /* Ensures it sits underneath */
+  }
 }
 
 /* ===== Diagnostics Test End ===== */
@@ -1281,6 +1353,7 @@
 
   .how-step{
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
     gap: 14px;
     justify-items: center;
     text-align: center;
@@ -1290,21 +1363,22 @@
     margin-top: 2px;
   }
 
-
-
-  /* Make all how-it-works cards same size */
-.how-card{
-  height: 180px;          
-  display: flex;
-  flex-direction: column;
-  justify-content: center; 
-}
+  .how-card {
+    height: auto;           
+    min-height: 220px;      
+    width: 100%;
+    padding: 14px 10px;     
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 
 }
 
 /* =========================
    Diagnostic Result - Profile
-   ========================= */
+   ========================= 
+*/
 .diag-card {
   background: #fff;
   border-radius: 16px;
@@ -1379,3 +1453,21 @@
   transition: width 0.3s ease;
 }
 
+/* =========================
+   Article - Home
+   ========================= 
+*/
+.article-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    margin-top: 1rem;
+}
+
+@media (min-width: 576px) {
+    .article-img {
+        width: 170px;
+        height: 130px;
+        margin-top: 0;
+    }
+}

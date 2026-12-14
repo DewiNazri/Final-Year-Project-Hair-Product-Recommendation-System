@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (uErr) {
         console.error(uErr);
         alert("Login ok, but cannot read role.");
-        window.location.href = "/index.html";
+        window.location.href = "index.html";
         return;
       }
 
@@ -155,9 +155,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // redirect by role
       if (u.role === "admin") {
-        window.location.href = "/Admin/dashboard.html";
+        window.location.href = "Admin/dashboard.html";
       } else {
-        window.location.href = "/index.html";
+        window.location.href = "index.html";
       }
     });
   }

@@ -2,163 +2,153 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <title>Diagnostics Test</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
+  <meta charset="utf-8">
+  <title>Diagnostics Test</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="" name="keywords">
+  <meta content="" name="description">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
-        rel="stylesheet">
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet">
 
-    <!-- Icon Font Stylesheet -->
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Icon Font Stylesheet -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <!-- Libraries Stylesheet -->
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
 
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Template Stylesheet -->
-    <link href="css/style.css" rel="stylesheet">
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- Spinner Start -->
-    <div id="spinner"
-        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
+  <!-- Spinner Start -->
+  <div id="spinner"
+    class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <!-- Spinner End -->
+
+  <!-- AUTH MODAL START -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content auth-modal">
+
+        <div class="modal-header border-0 pb-0">
+          <h4 class="modal-title fw-bold">Welcome to Hairvella</h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
-    </div>
-    <!-- Spinner End -->
 
-        <!-- AUTH MODAL START -->
-    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content auth-modal">
+        <div class="modal-body pt-2">
+          <div class="row g-0 auth-wrap">
 
-                <div class="modal-header border-0 pb-0">
-                    <h4 class="modal-title fw-bold">Welcome to Hairvella</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            <!-- LEFT: FORM -->
+            <div class="col-12 col-lg-7 p-4 p-lg-5">
+              <ul class="nav nav-pills auth-tabs mb-4" role="tablist">
+                <li class="nav-item">
+                  <button class="nav-link active" id="signin-tab" data-bs-toggle="pill" data-bs-target="#signin"
+                    type="button">Sign In</button>
+                </li>
+                <li class="nav-item ms-2">
+                  <button class="nav-link" id="signup-tab" data-bs-toggle="pill" data-bs-target="#signup"
+                    type="button">Sign Up</button>
+                </li>
+              </ul>
+
+              <div class="tab-content">
+                <!-- SIGN IN -->
+                <div class="tab-pane fade show active" id="signin">
+                  <form id="signinForm">
+                    <div class="mb-3">
+                      <label class="form-label">Email address</label>
+                      <input class="form-control" type="email" name="email" placeholder="Enter email" required>
+                    </div>
+
+                    <div class="mb-2">
+                      <label class="form-label">Password</label>
+                      <input class="form-control" type="password" name="password" placeholder="Enter password" required>
+                    </div>
+
+                    <button class="btn auth-btn w-100 mt-3" type="submit">
+                      Sign In
+                    </button>
+                  </form>
                 </div>
 
-                <div class="modal-body pt-2">
-                    <div class="row g-0 auth-wrap">
-
-                    <!-- LEFT: FORM -->
-                    <div class="col-12 col-lg-7 p-4 p-lg-5">
-                        <ul class="nav nav-pills auth-tabs mb-4" role="tablist">
-                        <li class="nav-item">
-                            <button class="nav-link active" id="signin-tab" data-bs-toggle="pill"
-                            data-bs-target="#signin" type="button">Sign In</button>
-                        </li>
-                        <li class="nav-item ms-2">
-                            <button class="nav-link" id="signup-tab" data-bs-toggle="pill"
-                            data-bs-target="#signup" type="button">Sign Up</button>
-                        </li>
-                        </ul>
-
-                        <div class="tab-content">
-                        <!-- SIGN IN -->
-                        <div class="tab-pane fade show active" id="signin">
-                            <form id="signinForm">
-                                <div class="mb-3">
-                                    <label class="form-label">Email address</label>
-                                    <input
-                                    class="form-control"
-                                    type="email"
-                                    name="email"
-                                    placeholder="Enter email"
-                                    required
-                                    >
-                                </div>
-
-                                <div class="mb-2">
-                                    <label class="form-label">Password</label>
-                                    <input
-                                    class="form-control"
-                                    type="password"
-                                    name="password"
-                                    placeholder="Enter password"
-                                    required
-                                    >
-                                </div>
-
-                                <button class="btn auth-btn w-100 mt-3" type="submit">
-                                    Sign In
-                                </button>
-                            </form>
-                        </div>
-
-                        <!-- SIGN UP -->
-                        <div class="tab-pane fade" id="signup">
-                            <form id="signupForm">
-                                <div class="mb-3">
-                                    <label class="form-label">Username</label>
-                                    <input class="form-control" type="text" name="username" placeholder="Create username" required>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label">Email address</label>
-                                    <input class="form-control" type="email" name="email" placeholder="Enter email" required>
-                                </div>
-
-                                <div class="mb-2">
-                                    <label class="form-label">Password</label>
-                                    <input class="form-control" type="password" name="password" placeholder="Create password" required>
-                                </div>
-
-                                <button class="btn auth-btn w-100 mt-3" type="submit">Sign Up</button>
-
-                                <p class="text-center mt-3 mb-0 small">
-                                    Already have an account?
-                                    <a href="#" class="auth-link" id="goSignin">Sign in</a>
-                                </p>
-                            </form>
-                        </div>
-
-                        </div>
+                <!-- SIGN UP -->
+                <div class="tab-pane fade" id="signup">
+                  <form id="signupForm">
+                    <div class="mb-3">
+                      <label class="form-label">Username</label>
+                      <input class="form-control" type="text" name="username" placeholder="Create username" required>
                     </div>
 
-                    <!-- RIGHT: IMAGE -->
-                    <div class="col-12 col-lg-5 d-none d-lg-block auth-side">
-                        <div class="auth-side-inner">
-                        <div class="auth-side-overlay"></div>
-                        <div class="auth-side-text">
-                            <h5 class="fw-bold mb-2">Tailored to your hair needs</h5>
-                            <p class="mb-0">Sign in to save your preferences and get better matches.</p>
-                        </div>
-                        </div>
+                    <div class="mb-3">
+                      <label class="form-label">Email address</label>
+                      <input class="form-control" type="email" name="email" placeholder="Enter email" required>
                     </div>
 
+                    <div class="mb-2">
+                      <label class="form-label">Password</label>
+                      <input class="form-control" type="password" name="password" placeholder="Create password"
+                        required>
                     </div>
+
+                    <button class="btn auth-btn w-100 mt-3" type="submit">Sign Up</button>
+
+                    <p class="text-center mt-3 mb-0 small">
+                      Already have an account?
+                      <a href="#" class="auth-link" id="goSignin">Sign in</a>
+                    </p>
+                  </form>
                 </div>
 
+              </div>
             </div>
-         </div>
-    </div>
-    <!-- AUTH MODAL END-->
 
-    <!-- Navbar & Hero Start -->
+            <!-- RIGHT: IMAGE -->
+            <div class="col-12 col-lg-5 d-none d-lg-block auth-side">
+              <div class="auth-side-inner">
+                <div class="auth-side-overlay"></div>
+                <div class="auth-side-text">
+                  <h5 class="fw-bold mb-2">Tailored to your hair needs</h5>
+                  <p class="mb-0">Sign in to save your preferences and get better matches.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- AUTH MODAL END-->
+
+  <!-- Navbar & Hero Start -->
     <div class="container-fluid nav-bar p-0">
         <div class="row gx-0 px-5 align-items-center" style="background-color: #ef60bf;">
             <div class="col-lg-3 d-none d-lg-block">
+                
             </div>
             <div class="col-12 col-lg-9">
                 <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #ef60bf;">
                     <a href="" class="navbar-brand d-block d-lg-none">
                         <h1 class="display-5 text-secondary m-0"><i
-                                class="fas fa-shopping-bag text-white me-2"></i>Electro</h1>
+                                class="fas  text-white me-2"></i></h1>
                         <!-- <img src="img/logo.png" alt="Logo"> -->
                     </a>
                     <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
@@ -179,316 +169,501 @@
     </div>
     <!-- Navbar & Hero End -->
 
-    
-    <!-- Single Page Header start -->
-    <div class="container-fluid page-header py-5">
-        <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">Diagnostic Test</h1>
-        <ol class="breadcrumb justify-content-center mb-0 wow fadeInUp" data-wow-delay="0.3s">
-        </ol>
-    </div>
-    <!-- Single Page Header End -->
 
-    <!-- Checkout Page Start -->
-<div class="container-fluid bg-light overflow-hidden py-5">
-  <div class="container py-5">
-    <h1 class="mb-4 text-center">Let's explore about your characteristics!</h1>
-
-    <!-- Progress -->
-    <div class="mx-auto mb-4" style="max-width: 900px;">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <small class="text-muted" id="stepText">Step 1 of 11</small>
-        <small class="text-muted" id="percentText">0%</small>
-      </div>
-      <div class="progress" style="height: 10px;">
-        <div class="progress-bar" id="progressBar" role="progressbar" style="width: 0%"></div>
-      </div>
-    </div>
-
-    <form id="hairQuizForm" class="mx-auto" style="max-width: 900px;">
-
-    <!-- STEP 1 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="1">
-      <h5 class="mb-3">1) What is your hair type?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card">
-          <input type="radio" name="hair_type" value="straight" required>
-          <span class="answer-dot" aria-hidden="true"></span>
-          <div class="answer-text">
-            <div class="answer-title">Straight</div>
-            <div class="answer-sub">Type 1</div>
-          </div>
-          <img src="img/straight-hair.png" class="answer-img" alt="Straight">
-        </label>
-
-        <label class="answer-card">
-          <input type="radio" name="hair_type" value="wavy" required>
-          <span class="answer-dot" aria-hidden="true"></span>
-          <div class="answer-text">
-            <div class="answer-title">Wavy</div>
-            <div class="answer-sub">Type 2</div>
-          </div>
-          <img src="img/wavy.png" class="answer-img" alt="Wavy">
-        </label>
-
-        <label class="answer-card">
-          <input type="radio" name="hair_type" value="curly" required>
-          <span class="answer-dot" aria-hidden="true"></span>
-          <div class="answer-text">
-            <div class="answer-title">Curly</div>
-            <div class="answer-sub">Type 3</div>
-          </div>
-          <img src="img/curly.png" class="answer-img" alt="Curly">
-        </label>
-
-        <label class="answer-card">
-          <input type="radio" name="hair_type" value="coily" required>
-          <span class="answer-dot" aria-hidden="true"></span>
-          <div class="answer-text">
-            <div class="answer-title">Coily</div>
-            <div class="answer-sub">Type 4</div>
-          </div>
-          <img src="img/coily.png" class="answer-img" alt="Coily">
-        </label>
-      </div>
-    </section>
-
-    <!-- STEP 2 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="2">
-      <h5 class="mb-3">2) What is your hair thickness?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card">
-          <input type="radio" name="hair_thickness" value="fine" required>
-          <span class="answer-dot"></span>
-          <div class="answer-text">
-            <div class="answer-title">Fine</div>
-            <div class="answer-sub">Thin strands, lightweight feel</div>
-          </div>
-        </label>
-
-        <label class="answer-card">
-          <input type="radio" name="hair_thickness" value="medium" required>
-          <span class="answer-dot"></span>
-          <div class="answer-text">
-            <div class="answer-title">Medium</div>
-            <div class="answer-sub">Balanced thickness, most common</div>
-          </div>
-        </label>
-
-        <label class="answer-card">
-          <input type="radio" name="hair_thickness" value="thick" required>
-          <span class="answer-dot"></span>
-          <div class="answer-text">
-            <div class="answer-title">Thick</div>
-            <div class="answer-sub">Dense strands, fuller volume</div>
-          </div>
-        </label>
-      </div>
-    </section>
-
-    <!-- STEP 3 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="3">
-      <h5 class="mb-3">3) What is your scalp type?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card">
-          <input type="radio" name="scalp_type" value="oily" required>
-          <span class="answer-dot"></span>
-          <div class="answer-text">
-            <div class="answer-title">Oily</div>
-            <div class="answer-sub">Feels greasy faster</div>
-          </div>
-        </label>
-
-        <label class="answer-card">
-          <input type="radio" name="scalp_type" value="normal" required>
-          <span class="answer-dot"></span>
-          <div class="answer-text">
-            <div class="answer-title">Normal</div>
-            <div class="answer-sub">Balanced, not too oily/dry</div>
-          </div>
-        </label>
-
-        <label class="answer-card">
-          <input type="radio" name="scalp_type" value="dry" required>
-          <span class="answer-dot"></span>
-          <div class="answer-text">
-            <div class="answer-title">Dry</div>
-            <div class="answer-sub">Tight/itchy, flaky sometimes</div>
-          </div>
-        </label>
-
-        <label class="answer-card">
-          <input type="radio" name="scalp_type" value="combination" required>
-          <span class="answer-dot"></span>
-          <div class="answer-text">
-            <div class="answer-title">Combination</div>
-            <div class="answer-sub">Oily in some areas, dry in others</div>
-          </div>
-        </label>
-      </div>
-    </section>
-
-    <!-- STEP 4 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="4">
-      <h5 class="mb-3">4) How often do you wash your hair?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card"><input type="radio" name="wash_frequency" value="daily" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Daily</div><div class="answer-sub">Every day</div></div></label>
-        <label class="answer-card"><input type="radio" name="wash_frequency" value="2_3_per_week" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">2–3 times per week</div><div class="answer-sub">A few times weekly</div></div></label>
-        <label class="answer-card"><input type="radio" name="wash_frequency" value="once_week" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Once a week</div><div class="answer-sub">Weekly</div></div></label>
-        <label class="answer-card"><input type="radio" name="wash_frequency" value="less_than_once_week" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Less than once a week</div><div class="answer-sub">Rarely</div></div></label>
-      </div>
-    </section>
-
-    <!-- STEP 5 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="5">
-      <h5 class="mb-3">5) What hair concern are you trying to solve?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card"><input type="radio" name="product_type" value="moisturizing" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Moisturizing</div><div class="answer-sub">Hydration & softness</div></div></label>
-        <label class="answer-card"><input type="radio" name="product_type" value="volumizing" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Volumizing</div><div class="answer-sub">Adds body & lift</div></div></label>
-        <label class="answer-card"><input type="radio" name="product_type" value="anti_dandruff" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Anti-dandruff</div><div class="answer-sub">Targets flakes/itch</div></div></label>
-        <label class="answer-card"><input type="radio" name="product_type" value="strengthening" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Strengthening</div><div class="answer-sub">Repair & reduce breakage</div></div></label>
-      </div>
-    </section>
-
-    <!-- STEP 6 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="6">
-      <h5 class="mb-3">6) How often do you apply hair treatment products (mask/serum/oil)?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card"><input type="radio" name="treatment_frequency" value="daily" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Daily</div><div class="answer-sub">Every day</div></div></label>
-        <label class="answer-card"><input type="radio" name="treatment_frequency" value="2_3_per_week" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">2–3 times per week</div><div class="answer-sub">Regular routine</div></div></label>
-        <label class="answer-card"><input type="radio" name="treatment_frequency" value="occasionally" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Occasionally</div><div class="answer-sub">Sometimes</div></div></label>
-        <label class="answer-card"><input type="radio" name="treatment_frequency" value="never" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Never</div><div class="answer-sub">No treatments</div></div></label>
-      </div>
-    </section>
-
-    <!-- STEP 7 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="7">
-      <h5 class="mb-3">7) How many glasses of water do you drink daily?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card"><input type="radio" name="water_intake" value="lt_2" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Less than 2 glasses</div><div class="answer-sub">Low intake</div></div></label>
-        <label class="answer-card"><input type="radio" name="water_intake" value="2_4" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">2–4 glasses</div><div class="answer-sub">Moderate</div></div></label>
-        <label class="answer-card"><input type="radio" name="water_intake" value="5_7" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">5–7 glasses</div><div class="answer-sub">Good</div></div></label>
-        <label class="answer-card"><input type="radio" name="water_intake" value="8_plus" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">8 glasses or more</div><div class="answer-sub">Excellent</div></div></label>
-      </div>
-    </section>
-
-    <!-- STEP 8 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="8">
-      <h5 class="mb-3">8) On average, how many hours do you sleep per night?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card"><input type="radio" name="sleep_hours" value="lt_4" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Less than 4 hours</div><div class="answer-sub">Very low</div></div></label>
-        <label class="answer-card"><input type="radio" name="sleep_hours" value="4_6" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">4–6 hours</div><div class="answer-sub">Below recommended</div></div></label>
-        <label class="answer-card"><input type="radio" name="sleep_hours" value="6_8" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">6–8 hours</div><div class="answer-sub">Recommended range</div></div></label>
-        <label class="answer-card"><input type="radio" name="sleep_hours" value="gt_8" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">More than 8 hours</div><div class="answer-sub">High sleep</div></div></label>
-      </div>
-    </section>
-
-    <!-- STEP 9 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="9">
-      <h5 class="mb-3">9) How often is your hair exposed to direct sunlight daily?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card"><input type="radio" name="sun_exposure" value="lt_30" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Less than 30 minutes</div><div class="answer-sub">Minimal</div></div></label>
-        <label class="answer-card"><input type="radio" name="sun_exposure" value="30_60" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">30–60 minutes</div><div class="answer-sub">Moderate</div></div></label>
-        <label class="answer-card"><input type="radio" name="sun_exposure" value="1_2" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">1–2 hours</div><div class="answer-sub">High</div></div></label>
-        <label class="answer-card"><input type="radio" name="sun_exposure" value="gt_2" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">More than 2 hours</div><div class="answer-sub">Very high</div></div></label>
-      </div>
-    </section>
-
-    <!-- STEP 10 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="10">
-      <h5 class="mb-3">10) How often are you exposed to polluted environments (traffic/industrial areas)?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card"><input type="radio" name="pollution_exposure" value="daily" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Daily</div><div class="answer-sub">Frequent exposure</div></div></label>
-        <label class="answer-card"><input type="radio" name="pollution_exposure" value="few_week" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">A few times per week</div><div class="answer-sub">Regular exposure</div></div></label>
-        <label class="answer-card"><input type="radio" name="pollution_exposure" value="occasionally" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Occasionally</div><div class="answer-sub">Sometimes</div></div></label>
-        <label class="answer-card"><input type="radio" name="pollution_exposure" value="rarely_never" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Rarely or Never</div><div class="answer-sub">Minimal exposure</div></div></label>
-      </div>
-    </section>
-
-    <!-- STEP 11 -->
-    <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="11">
-      <h5 class="mb-3">11) Do you take dietary supplements for hair or general health?</h5>
-
-      <div class="answer-list">
-        <label class="answer-card"><input type="radio" name="supplements" value="yes_regularly" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Yes, regularly</div><div class="answer-sub">Consistent supplements</div></div></label>
-        <label class="answer-card"><input type="radio" name="supplements" value="occasionally" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Occasionally</div><div class="answer-sub">Sometimes</div></div></label>
-        <label class="answer-card"><input type="radio" name="supplements" value="rarely" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Rarely</div><div class="answer-sub">Not often</div></div></label>
-        <label class="answer-card"><input type="radio" name="supplements" value="never" required><span class="answer-dot"></span><div class="answer-text"><div class="answer-title">Never</div><div class="answer-sub">No supplements</div></div></label>
-      </div>
-    </section>
-
-    <!-- Nav buttons (keep yours) -->
-    <div class="d-flex justify-content-between align-items-center">
-      <button type="button" id="backBtn" class="btn btn-outline-secondary px-4 rounded-pill">Back</button>
-      <button type="button" id="nextBtn" class="btn btn-primary px-4 rounded-pill">Next</button>
-      <button type="submit" id="submitBtn" class="btn btn-success px-4 rounded-pill d-none">Submit</button>
-    </div>
-
-    <div class="mt-3">
-      <div class="alert alert-danger d-none" id="errorBox"></div>
-      <div class="alert alert-success d-none" id="successBox"></div>
-    </div>
-  </form>
-
+  <!-- Single Page Header start -->
+  <div class="container-fluid page-header header-diagnostic py-5">
+    <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">Diagnostic Test</h1>
+    <ol class="breadcrumb justify-content-center mb-0 wow fadeInUp" data-wow-delay="0.3s">
+    </ol>
   </div>
-</div>
+  <!-- Single Page Header End -->
 
+  <!-- Checkout Page Start -->
+  <div class="container-fluid bg-light overflow-hidden py-5">
+    <div class="container py-5">
+      <h1 class="mb-4 text-center">Let's explore about your characteristics!</h1>
 
-    <!-- Checkout Page End -->
-
-    <!-- Copyright Start -->
-    <div class="container-fluid copyright py-4">
-        <div class="container">
-            <div class="row g-4 align-items-center">
-                <div class="col-md-6 text-center text-md-start mb-md-0">
-                    <span class="text-white"><a href="#" class="border-bottom text-white"><i
-                                class="fas fa-copyright text-light me-2"></i>Personalized Hair Product Recommendation System</a>, All right
-                        reserved.</span>
-                </div>
-                <div class="col-md-6 text-center text-md-end text-white">
-
-                    <!--/*** This template is free as long as you keep the below author’s credit link/attribution link/backlink. ***/-->
-                    <!--/*** If you'd like to use the template without the below author’s credit link/attribution link/backlink, ***/-->
-                    <!--/*** you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". ***/-->
-                    Designed By <a class="border-bottom text-white" href="">Dewi 2026</a>.
-                    Distributed By <a class="border-bottom text-white" href="">UiTM Kampus Jasin</a>
-                </div>
-            </div>
+      <!-- Progress -->
+      <div class="mx-auto mb-4" style="max-width: 900px;">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <small class="text-muted" id="stepText">Step 1 of 11</small>
+          <small class="text-muted" id="percentText">0%</small>
         </div>
+        <div class="progress" style="height: 10px;">
+          <div class="progress-bar" id="progressBar" role="progressbar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <form id="hairQuizForm" class="mx-auto" style="max-width: 900px;">
+
+        <!-- STEP 1 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="1">
+          <h5 class="mb-3">1) What is your hair type?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card">
+              <input type="radio" name="hair_type" value="straight" required>
+              <span class="answer-dot" aria-hidden="true"></span>
+              <div class="answer-text">
+                <div class="answer-title">Straight</div>
+                <div class="answer-sub">Type 1</div>
+              </div>
+              <img src="img/diagnostic-straight.png" class="answer-img" alt="Straight">
+            </label>
+
+            <label class="answer-card">
+              <input type="radio" name="hair_type" value="wavy" required>
+              <span class="answer-dot" aria-hidden="true"></span>
+              <div class="answer-text">
+                <div class="answer-title">Wavy</div>
+                <div class="answer-sub">Type 2</div>
+              </div>
+              <img src="img/diagnostic-wavy.png" class="answer-img" alt="Wavy">
+            </label>
+
+            <label class="answer-card">
+              <input type="radio" name="hair_type" value="curly" required>
+              <span class="answer-dot" aria-hidden="true"></span>
+              <div class="answer-text">
+                <div class="answer-title">Curly</div>
+                <div class="answer-sub">Type 3</div>
+              </div>
+              <img src="img/diagnostic-curly.png" class="answer-img" alt="Curly">
+            </label>
+
+            <label class="answer-card">
+              <input type="radio" name="hair_type" value="coily" required>
+              <span class="answer-dot" aria-hidden="true"></span>
+              <div class="answer-text">
+                <div class="answer-title">Coily</div>
+                <div class="answer-sub">Type 4</div>
+              </div>
+              <img src="img/diagnostic-coily.png" class="answer-img" alt="Coily">
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="2">
+          <h5 class="mb-3">2) What is your hair thickness?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card">
+              <input type="radio" name="hair_thickness" value="fine" required>
+              <span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Fine</div>
+                <div class="answer-sub">Thin strands, lightweight feel</div>
+              </div>
+              <img src="img/diagnostic-fine.jpg" class="answer-img" alt="Fine">
+            </label>
+
+            <label class="answer-card">
+              <input type="radio" name="hair_thickness" value="medium" required>
+              <span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Medium</div>
+                <div class="answer-sub">Balanced thickness, most common</div>
+              </div>
+              <img src="img/diagnostic-medium.jpg" class="answer-img" alt="Medium">
+            </label>
+
+            <label class="answer-card">
+              <input type="radio" name="hair_thickness" value="thick" required>
+              <span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Thick</div>
+                <div class="answer-sub">Dense strands, fuller volume</div>
+              </div>
+              <img src="img/diagnostic-thick.jpg" class="answer-img" alt="Thick">
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="3">
+          <h5 class="mb-3">3) What is your scalp type?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card">
+              <input type="radio" name="scalp_type" value="oily" required>
+              <span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Oily</div>
+                <div class="answer-sub">Feels greasy faster</div>
+              </div>
+            </label>
+
+            <label class="answer-card">
+              <input type="radio" name="scalp_type" value="normal" required>
+              <span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Normal</div>
+                <div class="answer-sub">Balanced, not too oily/dry</div>
+              </div>
+            </label>
+
+            <label class="answer-card">
+              <input type="radio" name="scalp_type" value="dry" required>
+              <span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Dry</div>
+                <div class="answer-sub">Tight/itchy, flaky sometimes</div>
+              </div>
+            </label>
+
+            <label class="answer-card">
+              <input type="radio" name="scalp_type" value="combination" required>
+              <span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Combination</div>
+                <div class="answer-sub">Oily in some areas, dry in others</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="4">
+          <h5 class="mb-3">4) How often do you wash your hair?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card"><input type="radio" name="wash_frequency" value="daily" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Daily</div>
+                <div class="answer-sub">Every day</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="wash_frequency" value="2_3_per_week" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">2–3 times per week</div>
+                <div class="answer-sub">A few times weekly</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="wash_frequency" value="once_week" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Once a week</div>
+                <div class="answer-sub">Weekly</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="wash_frequency" value="less_than_once_week"
+                required><span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Less than once a week</div>
+                <div class="answer-sub">Rarely</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="5">
+          <h5 class="mb-3">5) What hair concern are you trying to solve?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card"><input type="radio" name="product_type" value="moisturizing" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Moisturizing</div>
+                <div class="answer-sub">Hydration & softness</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="product_type" value="volumizing" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Volumizing</div>
+                <div class="answer-sub">Adds body & lift</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="product_type" value="anti_dandruff" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Anti-dandruff</div>
+                <div class="answer-sub">Targets flakes/itch</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="product_type" value="strengthening" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Strengthening</div>
+                <div class="answer-sub">Repair & reduce breakage</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 6 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="6">
+          <h5 class="mb-3">6) How often do you apply hair treatment products (mask/serum/oil)?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card"><input type="radio" name="treatment_frequency" value="daily" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Daily</div>
+                <div class="answer-sub">Every day</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="treatment_frequency" value="2_3_per_week"
+                required><span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">2–3 times per week</div>
+                <div class="answer-sub">Regular routine</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="treatment_frequency" value="occasionally"
+                required><span class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Occasionally</div>
+                <div class="answer-sub">Sometimes</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="treatment_frequency" value="never" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Never</div>
+                <div class="answer-sub">No treatments</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 7 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="7">
+          <h5 class="mb-3">7) How many glasses of water do you drink daily?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card"><input type="radio" name="water_intake" value="lt_2" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Less than 2 glasses</div>
+                <div class="answer-sub">Low intake</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="water_intake" value="2_4" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">2–4 glasses</div>
+                <div class="answer-sub">Moderate</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="water_intake" value="5_7" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">5–7 glasses</div>
+                <div class="answer-sub">Good</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="water_intake" value="8_plus" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">8 glasses or more</div>
+                <div class="answer-sub">Excellent</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 8 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="8">
+          <h5 class="mb-3">8) On average, how many hours do you sleep per night?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card"><input type="radio" name="sleep_hours" value="lt_4" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Less than 4 hours</div>
+                <div class="answer-sub">Very low</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="sleep_hours" value="4_6" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">4–6 hours</div>
+                <div class="answer-sub">Below recommended</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="sleep_hours" value="6_8" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">6–8 hours</div>
+                <div class="answer-sub">Recommended range</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="sleep_hours" value="gt_8" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">More than 8 hours</div>
+                <div class="answer-sub">High sleep</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 9 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="9">
+          <h5 class="mb-3">9) How often is your hair exposed to direct sunlight daily?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card"><input type="radio" name="sun_exposure" value="lt_30" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Less than 30 minutes</div>
+                <div class="answer-sub">Minimal</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="sun_exposure" value="30_60" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">30–60 minutes</div>
+                <div class="answer-sub">Moderate</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="sun_exposure" value="1_2" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">1–2 hours</div>
+                <div class="answer-sub">High</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="sun_exposure" value="gt_2" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">More than 2 hours</div>
+                <div class="answer-sub">Very high</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 10 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="10">
+          <h5 class="mb-3">10) How often are you exposed to polluted environments (traffic/industrial areas)?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card"><input type="radio" name="pollution_exposure" value="daily" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Daily</div>
+                <div class="answer-sub">Frequent exposure</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="pollution_exposure" value="few_week" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">A few times per week</div>
+                <div class="answer-sub">Regular exposure</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="pollution_exposure" value="occasionally" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Occasionally</div>
+                <div class="answer-sub">Sometimes</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="pollution_exposure" value="rarely_never" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Rarely or Never</div>
+                <div class="answer-sub">Minimal exposure</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 11 -->
+        <section class="quiz-step bg-white rounded shadow-sm p-4 mb-4" data-step="11">
+          <h5 class="mb-3">11) Do you take dietary supplements for hair or general health?</h5>
+
+          <div class="answer-list">
+            <label class="answer-card"><input type="radio" name="supplements" value="yes_regularly" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Yes, regularly</div>
+                <div class="answer-sub">Consistent supplements</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="supplements" value="occasionally" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Occasionally</div>
+                <div class="answer-sub">Sometimes</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="supplements" value="rarely" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Rarely</div>
+                <div class="answer-sub">Not often</div>
+              </div>
+            </label>
+            <label class="answer-card"><input type="radio" name="supplements" value="never" required><span
+                class="answer-dot"></span>
+              <div class="answer-text">
+                <div class="answer-title">Never</div>
+                <div class="answer-sub">No supplements</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Nav buttons (keep yours) -->
+        <div class="d-flex justify-content-between align-items-center">
+          <button type="button" id="backBtn" class="btn btn-outline-secondary px-4 rounded-pill">Back</button>
+          <button type="button" id="nextBtn" class="btn btn-primary px-4 rounded-pill">Next</button>
+          <button type="submit" id="submitBtn" class="btn btn-success px-4 rounded-pill d-none">Submit</button>
+        </div>
+
+        <div class="mt-3">
+          <div class="alert alert-danger d-none" id="errorBox"></div>
+          <div class="alert alert-success d-none" id="successBox"></div>
+        </div>
+      </form>
+
     </div>
-    <!-- Copyright End -->
+  </div>
 
 
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+  <!-- Checkout Page End -->
+
+  <!-- Copyright Start -->
+  <div class="container-fluid copyright py-4">
+    <div class="container">
+      <div class="row align-items-center justify-content-end">
+        <div class="col-12 text-center text-sm-end text-white">
+          Dewi 2026
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Copyright End -->
 
 
-    <!-- JavaScript Libraries -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
 
 
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+  <!-- JavaScript Libraries -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/wow/wow.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- For sign in/sign up-->
-    <script src="js/auth.js"></script>
+  <!-- Template Javascript -->
+  <script src="js/main.js"></script>
 
-    <!-- For diagnostics -->
-    <script src="js/diagnostics.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- For sign in/sign up-->
+  <script src="js/auth.js"></script>
+
+  <!-- For diagnostics -->
+  <script src="js/diagnostics.js"></script>
 </body>
 
 </html>

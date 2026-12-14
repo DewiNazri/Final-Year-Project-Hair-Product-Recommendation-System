@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  // Bootstrap modal instance (same as shop)
   const productModalEl = document.getElementById("productDetailModal");
   const productModal = productModalEl ? new bootstrap.Modal(productModalEl) : null;
 
@@ -26,19 +25,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     const since = new Date();
     since.setDate(since.getDate() - days);
 
-    const { data: recRows, error: recErr } = await sb
+    // 1. Fetch recent recommendations
+    let { data: recRows, error: recErr } = await sb
       .from("recommendation")
       .select("product_id, created_at")
       .gte("created_at", since.toISOString())
-      .order("created_at", { ascending: false })
       .limit(5000);
 
-    if (recErr) throw recErr;
-
+    // If no recent rows or error, try all-time recommendations
     if (!recRows || recRows.length === 0) {
-      loading?.classList.add("d-none");
-      empty?.classList.remove("d-none");
-      return;
+      const allTime = await sb
+        .from("recommendation")
+        .select("product_id")
+        .limit(5000);
+      recRows = allTime.data || [];
     }
 
     const counts = new Map();
@@ -47,30 +47,60 @@ document.addEventListener("DOMContentLoaded", async () => {
       counts.set(r.product_id, (counts.get(r.product_id) || 0) + 1);
     }
 
-    const topIds = [...counts.entries()]
+    let topIds = [...counts.entries()]
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 5)
+      .slice(0, 3) // show top 3 cards nicely on desktop grid
       .map(([product_id]) => product_id);
 
-    const { data: products, error: prodErr } = await sb
-      .from("products")
-      .select(`
-        product_id,
-        product_name,
-        product_type,
-        price,
-        image_url,
-        rating,
-        reviews,
-        ingredients,
-        brand:brand_id ( brand_name )
-      `)
-      .in("product_id", topIds);
+    let ordered = [];
 
-    if (prodErr) throw prodErr;
+    // 2. If recommendations exist, load those products
+    if (topIds.length > 0) {
+      const { data: products } = await sb
+        .from("products")
+        .select(`
+          product_id,
+          product_name,
+          product_type,
+          price,
+          image_url,
+          rating,
+          reviews,
+          ingredients,
+          brand:brand_id ( brand_name )
+        `)
+        .in("product_id", topIds);
 
-    const productMap = new Map((products || []).map(p => [p.product_id, p]));
-    const ordered = topIds.map(id => productMap.get(id)).filter(Boolean);
+      const productMap = new Map((products || []).map(p => [p.product_id, p]));
+      ordered = topIds.map(id => productMap.get(id)).filter(Boolean);
+    }
+
+    // 3. Fallback: If no recommendations in DB yet, show top rated products
+    if (ordered.length === 0) {
+      const { data: fallbackProducts } = await sb
+        .from("products")
+        .select(`
+          product_id,
+          product_name,
+          product_type,
+          price,
+          image_url,
+          rating,
+          reviews,
+          ingredients,
+          brand:brand_id ( brand_name )
+        `)
+        .order("rating", { ascending: false })
+        .limit(3);
+
+      ordered = fallbackProducts || [];
+    }
+
+    if (ordered.length === 0) {
+      loading?.classList.add("d-none");
+      empty?.classList.remove("d-none");
+      return;
+    }
 
     row.innerHTML = "";
 
@@ -88,41 +118,36 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const delay = 0.1 + i * 0.2;
 
-      // ✅ SAME CARD STRUCTURE AS shop (products.js renderProductCard)
       row.insertAdjacentHTML("beforeend", `
         <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="${delay}s">
-          <div class="product-item rounded wow fadeInUp h-100">
+          <div class="product-item rounded h-100">
             <div class="product-item-inner border rounded h-100 d-flex flex-column">
 
               <div class="product-item-inner-item position-relative">
-                <img src="${img}" class="img-fluid w-100 rounded-top" alt="${name}" />
+                <img src="${img}" class="img-fluid w-100 rounded-top" alt="${name}" style="height: 250px; object-fit: contain; padding: 15px;" />
 
-                <!-- ✅ Trending badge (pink style like shop theme) -->
                 <span class="badge bg-secondary position-absolute top-0 start-0 m-2">
                   Trending
                 </span>
 
                 <div class="product-details">
-                  <!-- ✅ Eye opens modal -->
                   <a href="#" class="btn-view" data-id="${p.product_id}">
                     <i class="fa fa-eye fa-1x"></i>
                   </a>
                 </div>
               </div>
 
-              <div class="text-center rounded-bottom p-4 flex-grow-1">
-                <span class="text-muted">${type}</span>
-                <h6 class="mt-2">${name}</h6>
+              <div class="text-center rounded-bottom p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <span class="text-muted small">${type}</span>
+                  <h6 class="mt-2 text-truncate" title="${name}">${name}</h6>
+                  <small class="text-muted d-block mb-2">
+                    ${brandName ? `${brandName}` : ""} ${recCount > 0 ? `• ${recCount} recommendations` : (p.rating ? `• ★ ${p.rating}` : "")}
+                  </small>
+                </div>
 
-                <!-- ✅ keep recommendations (last 30 days) -->
-                <small class="text-muted d-block mb-2">
-                  ${brandName ? `${brandName} • ` : ""}${recCount} recommendations (last 30 days)
-                </small>
-
-                ${price ? `<span class="text-primary fs-5">${price}</span>` : ``}
+                ${price ? `<span class="text-primary fs-5 fw-bold">${price}</span>` : ``}
               </div>
-
-              
 
             </div>
           </div>
@@ -131,21 +156,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     loading?.classList.add("d-none");
-    if (ordered.length === 0) empty?.classList.remove("d-none");
 
-    // ✅ Modal click handler (same behaviour as shop/products.js)
+    // Modal click handler
     document.addEventListener("click", async (e) => {
       const btn = e.target.closest(".btn-view");
       if (!btn) return;
       e.preventDefault();
 
-      if (!productModal) {
-        console.warn("productDetailModal not found in index.html");
-        return;
-      }
+      if (!productModal) return;
 
       const productId = btn.dataset.id;
-
       const { data, error } = await sb
         .from("products")
         .select("*")
@@ -154,12 +174,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (error) return console.error(error);
 
-      document.querySelector("#productDetailModal img").src = data.image_url || "";
+      document.querySelector("#productDetailModal img").src = data.image_url || "img/product-4.png";
       document.querySelector("#productDetailModal h4").textContent = data.product_name || "";
       document.querySelector("#productDetailModal .fs-4").textContent =
         `RM${Number(data.price || 0).toFixed(2)}`;
 
-      // If you have a star renderer in homepage, you can plug it here.
       document.getElementById("modalRatingBadge").textContent =
         data.rating ? `Rating: ${Number(data.rating).toFixed(1)}` : "Rating: -";
 

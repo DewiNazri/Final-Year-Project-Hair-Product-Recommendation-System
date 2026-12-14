@@ -243,43 +243,44 @@ function renderProductCard(product, container, removable = false, source = "gene
   const isFav = favouriteSet.has(product.product_id);
 
   const col = document.createElement("div");
-  col.className = "col-lg-4 col-md-6";
+  // Use col-lg-3 so the card width matches the products page card size
+  col.className = "col-lg-3 col-md-6";
 
   col.innerHTML = `
     <div class="product-item rounded wow fadeInUp h-100">
-    <div class="product-item-inner border rounded h-100 d-flex flex-column">
+      <div class="product-item-inner border rounded h-100 d-flex flex-column bg-white">
 
-      <div class="product-item-inner-item position-relative">
-        <img src="${product.image_url}" class="img-fluid w-100 rounded-top" />
+        <div class="product-item-inner-item position-relative">
+          <img src="${product.image_url}" class="img-fluid w-100 rounded-top" alt="${product.product_name || ''}" />
 
-        <div class="product-details">
-          <a href="#" class="btn-view" data-id="${product.product_id}" data-source="${source}">
-            <i class="fa fa-eye fa-1x"></i>
-          </a>
+          <div class="product-details">
+            <a href="#" class="btn-view" data-id="${product.product_id}" data-source="${source}">
+              <i class="fa fa-eye fa-1x"></i>
+            </a>
+          </div>
         </div>
-      </div>
 
-      <div class="text-center rounded-bottom p-4 flex-grow-1">
-        <span class="text-muted">${product.product_type}</span>
-        <h6 class="mt-2">${product.product_name}</h6>
-        <span class="text-primary fs-5">
-          RM${Number(product.price).toFixed(2)}
-        </span>
-      </div>
-
-      <div class="product-item-add border-top text-center p-4">
-        <button
-          class="btn btn-fav border-secondary rounded-pill py-2 px-4 mb-3"
-          data-id="${product.product_id}">
-        </button>
-
-        <div class="d-flex justify-content-center">
-          ${renderStars(product.rating)}
+        <div class="text-center rounded-bottom p-4 flex-grow-1">
+          <span class="text-muted">${product.product_type || ''}</span>
+          <h6 class="mt-2">${product.product_name || ''}</h6>
+          <span class="text-primary fs-5">
+            RM${Number(product.price).toFixed(2)}
+          </span>
         </div>
-      </div>
 
+        <div class="product-item-add border-top text-center p-4">
+          <button
+            class="btn btn-fav border-secondary rounded-pill py-2 px-4 mb-3"
+            data-id="${product.product_id}">
+          </button>
+
+          <div class="d-flex justify-content-center">
+            ${renderStars(product.rating)}
+          </div>
+        </div>
+
+      </div>
     </div>
-  </div>
   `;
 
   container.appendChild(col);
@@ -534,7 +535,7 @@ async function loadDiagnosticResult(userId) {
         <div class="d-flex align-items-center gap-3">
           
           <div>
-            <div class="fw-bold mb-0">Your Hair Snapshot</div>
+            <div class="fw-bold mb-0 text-dark">Your Hair Snapshot</div>
             <div class="text-muted small">Based on your diagnostic answers</div>
           </div>
         </div>
@@ -589,7 +590,10 @@ async function loadDiagnosticResult(userId) {
                 </div>
 
                 <div style="min-width:220px">
-                  <div class="small text-muted mb-1">Risk meter</div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="small text-muted">Risk meter</span>
+                    <span class="small fw-bold text-primary">${Math.round(score)}%</span>
+                  </div>
                   <div class="diag-meter">
                     <div style="width:${score}%;"></div>
                   </div>
